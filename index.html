@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Camera Pair Center Pro</title>
+</head>
+<body>
+<h1>Camera Pair Center Pro</h1>
+
+<button onclick="generateCode()">Generate Code</button>
+
+<h2 id="pairCode"></h2>
+
+<input id="enteredCode" placeholder="Enter Pair Code">
+<button onclick="connectDevice()">Connect</button>
+
+<video id="video" autoplay playsinline></video>
+
+<script>
+let currentCode="";
+
+function generateCode(){
+ currentCode=Math.floor(100000+Math.random()*900000).toString();
+ document.getElementById("pairCode").innerText=currentCode;
+}
+
+async function connectDevice(){
+ if(document.getElementById("enteredCode").value!==currentCode){
+   alert("Invalid Code");
+   return;
+ }
+
+ try{
+   const stream=await navigator.mediaDevices.getUserMedia({video:true});
+   document.getElementById("video").srcObject=stream;
+ }catch(e){
+   alert("Permission denied");
+ }
+}
+
+generateCode();
+</script>
+
+</body>
+</html>
